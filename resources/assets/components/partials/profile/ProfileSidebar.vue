@@ -336,7 +336,7 @@
             </div>
 
             <div class="d-none d-md-block sidebar-attribution">
-                <a href="https://pixelfed.org" class="font-weight-bold">Powered by Pixelfed</a>
+                <span class="font-weight-bold">Powered by Pix</span>
             </div>
         </div>
 
