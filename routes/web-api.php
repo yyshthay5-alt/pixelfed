@@ -23,6 +23,16 @@ Route::domain(config('pixelfed.domain.app'))->middleware(['validemail', 'twofact
                 Route::get('/search/mention', 'ComposeController@searchMentionAutocomplete');
                 Route::get('/search/hashtag', 'ComposeController@searchHashtagAutocomplete');
 
+        // Pix API alias
+        Route::group(['prefix' => 'pix'], function() {
+            Route::group(['prefix' => 'v1'], function() {
+                Route::post('shorts/upload', [\App\Http\Controllers\Api\Pix\ShortVideoController::class, 'upload'])->middleware('auth:api');
+                Route::get('shorts/feed', [\App\Http\Controllers\Api\Pix\ShortVideoController::class, 'feed'])->middleware('auth:api');
+                Route::get('shorts/{id}/status', [\App\Http\Controllers\Api\Pix\ShortVideoController::class, 'status'])->middleware('auth:api');
+            });
+        });
+
+
                 Route::post('/publish', 'ComposeController@store');
                 Route::post('/publish/text', 'ComposeController@storeText');
                 Route::get('/media/processing', 'ComposeController@mediaProcessingCheck');

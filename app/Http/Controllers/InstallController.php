@@ -150,6 +150,10 @@ class InstallController extends Controller
     	$this->updateConfig('PF_OPTIMIZE_IMAGES=true', 'PF_OPTIMIZE_IMAGES=' .($request->input('optimize_media') ? 'true' : 'false'));
     	$this->updateConfig('MAX_PHOTO_SIZE=15000', 'MAX_PHOTO_SIZE=' .($request->input('max_upload_size') * 1000));
     	$this->updateConfig('MEDIA_TYPES=image/jpeg,image/png,image/gif', 'MEDIA_TYPES=' .implode(',', $request->input('mime_types')));
+        // Ensure videos are allowed by default in new installs
+        if (!str_contains(env('MEDIA_TYPES', ''), 'video/mp4')) {
+            $this->updateConfig('MEDIA_TYPES=image/jpeg,image/png,image/gif', 'MEDIA_TYPES=image/jpeg,image/png,image/gif,video/mp4,video/webm,video/quicktime');
+        }
     	$this->updateConfig('OAUTH_ENABLED=true', 'OAUTH_ENABLED=true');
 
     	if($request->input('optimize_media') == true) {
